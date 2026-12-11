@@ -1,0 +1,41 @@
+server:
+  port: 8084
+spring:
+  application:
+    name: voucher-service
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/dianping?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: your-password
+  rabbitmq:
+    host: 127.0.0.1
+    port: 5672
+    username: dianping
+    password: ${RABBITMQ_PASSWORD:your-password}
+    virtual-host: /
+
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    password: your-password
+    lettuce:
+      pool:
+        max-active: 10
+        max-idle: 10
+        min-idle: 1
+        time-between-eviction-runs: 10s
+  jackson:
+    default-property-inclusion: non_null
+  cloud:
+    sentinel:
+      transport:
+        dashboard: localhost:8858
+        port: 8721                  # 与 shop-service 的 8719 错开
+      eager: true
+      web-context-unify: false
+mybatis-plus:
+  type-aliases-package: com.dxdp.entity
+logging:
+  level:
+    com.dxdp: debug

@@ -1,0 +1,41 @@
+server:
+  port: 8083
+spring:
+  application:
+    name: shop-service
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/dianping?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: your-password
+  rabbitmq:
+    host: 127.0.0.1       
+    port: 5672
+    username: dianping
+    password: ${RABBITMQ_PASSWORD:your-password}
+    virtual-host: /
+
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    password: your-password
+    lettuce:
+      pool:
+        max-active: 10
+        max-idle: 10
+        min-idle: 1
+        time-between-eviction-runs: 10s
+  jackson:
+    default-property-inclusion: non_null
+  cloud:
+    sentinel:
+      transport:
+        dashboard: localhost:8858   # Sentinel 控制台地址
+        port: 8719                  # 控制台反向拉取规则的端口，多实例时要错开
+      eager: true                   # 启动即连控制台，不用等第一次请求
+      web-context-unify: false      # 让资源名按接口粒度显示（/shop/{id}），方便针对单个接口限流
+mybatis-plus:
+  type-aliases-package: com.dxdp.entity
+logging:
+  level:
+    com.dxdp: debug
